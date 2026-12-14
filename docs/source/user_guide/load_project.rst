@@ -1,6 +1,13 @@
 Loading a project
 =================
 
-To load a project, select ``Load Project`` within the drop-down menu ``File`` (see Fig.\ref{fig:drowdown_import}).
-This will open a file dialogue.
-Within the file dialogue navigate to the folder where the desired project was stored and select the corresponding ``*.json`` file.
+To load an existing project, select ``Load Project`` from the ``File`` drop-down menu (see :numref:`fig:drowdown_file`).
+A file dialog will open, allowing you to navigate to the location of a previously saved project (see :ref:`sec:SaveProject`).
+Select the corresponding ``project_name.json`` file to load the project and all previously saved surveys will then be restored.
+
+.. _fig:drowdown_file:
+
+.. figure:: pics/File_import_dropdown_crop.png
+   :width: 100%
+
+   The ``File`` drop-down menu.

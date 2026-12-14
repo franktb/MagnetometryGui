@@ -74,7 +74,7 @@ For a more fine selection, a polynomial select tool |select-icon| is provided.
 Depth layer visualisation
 -------------------------
 
-If depth layers has been specified (see ref:`sec:DepthClipping`), they can be visualized accordingly by selecting the corresponding layer in the combo box (see the red box in :numref:`fig:visDepthLayer`).
+If depth layers has been specified (see :ref:`sec:DepthClipping`), they can be visualized accordingly by selecting the corresponding layer in the combo box (see the red box in :numref:`fig:visDepthLayer`).
 
 .. note::
    The default layer corresponds to all data combined, independent of the depth.

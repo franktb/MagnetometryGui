@@ -1,3 +1,5 @@
+.. _sec:SaveProject:
+
 Saving a project
 ================
 
@@ -16,4 +18,4 @@ Once the project is saved, the following files and folders will be contained in 
 .. figure:: pics/File_import_dropdown_crop.png
    :width: 100%
 
-   The `File` drop-down menu.
+   The ``File`` drop-down menu.
