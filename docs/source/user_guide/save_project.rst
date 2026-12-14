@@ -1,11 +1,19 @@
 Saving a project
-==============
+================
 
-To save the current project, select ``Save Project`` within the drop-down menu ``File`` (see Fig.\ref{fig:drowdown_import}).
-This will open a file dialogue.
-Within the file dialogue navigate to the desired location.
-The location should be an empty folder which could be arbitrary named.
-Within this folder the following will be created:
+To save the current project, select ``Save Project`` from the drop-down menu ``File`` (see :numref:`fig:drowdown_file`).
+A file dialog will open, allowing you to navigate to the desired save location.
+Select an empty folder, which can be arbitrary named, as the destination.
+Once the project is saved, the following files and folders will be contained in the selected directory:
 
-- A ``project_name.json`` file containing the project structure and meta information.
-- A folder for each survey containing all associated survey frames as parquet.
+- **Project specification:** A ``project_name.json`` file containing the project structure and associated metadata.
+- **Survey data:** A separate folder for each survey, containing all associated survey frames stored as Parquet.
+
+
+
+.. _fig:drowdown_file:
+
+.. figure:: pics/File_import_dropdown_crop.png
+   :width: 100%
+
+   The `File` drop-down menu.
