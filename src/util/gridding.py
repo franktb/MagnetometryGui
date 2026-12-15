@@ -18,24 +18,25 @@ def grid(scatter_data: NDArray[np.float64],
          progress_queue: Queue[int] | None = None)-> tuple[NDArray, NDArray, NDArray]:
     """
 
-    Creates a 2d rectangular grid and interpolates the given values onto it.
-    This method assumes that the given coordinates are already projected, i.e. planer.
+    Creates a 2D rectangular grid and interpolates the provided scattered data onto the grid.
+    The function assumes that the input coordinates are already projected onto a planar coordinate reference system.
+    The function subdivides the overall grid into smaller, potentially overlapping tiles and processes them sequentially.
 
     Args:
-        scatter_data: 1D array of intensity values
-        coordinates: 2D array of coordinates
-        xwest: west border
-        xeast: east border
-        sample_x: number of points to be created between east and west, where the boundary is inclusive.
-        ynorth: north border
-        ysouth: south border
-        sample_y: number of points to be created between north and south, where the boundary is inclusive.
-        method: interpolation method to be used. Currently, only linear is implemented.
-        tile_size: the size of the tile which is to be gridded.
-        overlap: the size of the overlap to prevent border artifacts
-        progress_queue: the queue to feed back the progress to the progress bar
+        scatter_data: 1D array containing the intensity values associated with the input coordinates.
+        coordinates: 2D array containing the projected (x, y) coordinates corresponding to the scatter_data values.
+        xwest: Western boundary of the grid.
+        xeast: Eastern boundary of the grid.
+        sample_x: Grid spacing along the x-axis, specified as a complex number to define the number of grid points with grid boundaries being inclusive.
+        ynorth: Northern boundary of the grid.
+        ysouth: Southern boundary of the grid.
+        sample_y: Grid spacing along the y-axis, specified as a complex number to define the number of grid points with grid boundaries being inclusive.
+        method: Interpolation method used to estimate values at the grid points.
+        tile_size: Size of the tile along the x- and y-axes
+        overlap: Size of the overlap to prevent border artifacts
+        progress_queue: Queue to report the number of completed tiles as a percentage (0–100)
 
-    Returns:
+    Returns: Tuple containing three 2D numpy arrays representing the interpolated spatial grid
 
     """
 
