@@ -361,7 +361,7 @@ class MainWindow(QMainWindow):
 
         self.timer = QTimer()
         self.timer.timeout.connect(self.check_worker_result)
-        self.timer.start(100)
+        self.timer.start(1)
 
         self.depth_layers_grid_list = []
 

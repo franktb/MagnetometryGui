@@ -1,25 +1,43 @@
+from queue import Queue
 from scipy.interpolate import griddata
 import numpy as np
-import time
-
-
-import numpy as np
-from scipy.interpolate import griddata
 import math
+from numpy.typing import NDArray
 
+def grid(scatter_data: NDArray[np.float64],
+         coordinates: NDArray[np.float64],
+         xwest: float,
+         xeast: float,
+         sample_x: complex,
+         ynorth: float,
+         ysouth: float,
+         sample_y: complex,
+         method: str ="linear",
+         tile_size: tuple[int, int]=(500, 500),
+         overlap: int =20,
+         progress_queue: Queue[int] | None = None)-> tuple[NDArray, NDArray, NDArray]:
+    """
 
-def grid(scatter_data,
-         coordinates,
-         xwest,
-         xeast,
-         sample_x,
-         ynorth,
-         ysouth,
-         sample_y,
-         method="linear",
-         tile_size=(500, 500),
-         overlap=20,
-         progress_queue=None):
+    Creates a 2d rectangular grid and interpolates the given values onto it.
+    This method assumes that the given coordinates are already projected, i.e. planer.
+
+    Args:
+        scatter_data: 1D array of intensity values
+        coordinates: 2D array of coordinates
+        xwest: west border
+        xeast: east border
+        sample_x: number of points to be created between east and west, where the boundary is inclusive.
+        ynorth: north border
+        ysouth: south border
+        sample_y: number of points to be created between north and south, where the boundary is inclusive.
+        method: interpolation method to be used. Currently, only linear is implemented.
+        tile_size: the size of the tile which is to be gridded.
+        overlap: the size of the overlap to prevent border artifacts
+        progress_queue: the queue to feed back the progress to the progress bar
+
+    Returns:
+
+    """
 
     grid_x, grid_y = np.mgrid[
         xwest:xeast:sample_x,
