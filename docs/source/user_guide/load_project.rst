@@ -7,7 +7,7 @@ Select the corresponding ``project_name.json`` file to load the project and all 
 
 .. _fig:drowdown_file:
 
-.. figure:: pics/File_import_dropdown_crop.png
+.. figure:: pics/File_import_dropdown_project_crop
    :width: 100%
 
    The ``File`` drop-down menu.

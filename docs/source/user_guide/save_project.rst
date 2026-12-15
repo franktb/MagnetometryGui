@@ -15,7 +15,7 @@ Once the project is saved, the following files and folders will be contained in 
 
 .. _fig:drowdown_file:
 
-.. figure:: pics/File_import_dropdown_crop.png
+.. figure:: pics/File_import_dropdown_project_crop
    :width: 100%
 
    The ``File`` drop-down menu.
