@@ -10,7 +10,7 @@ import contextily as cx
 import pandas as pd
 import numpy as np
 
-from PySide6.QtWidgets import QListWidgetItem
+from PySide6.QtWidgets import QListWidgetItem, QProgressDialog
 from PySide6.QtCore import QTimer
 from matplotlib.backends.backend_qtagg import FigureCanvas
 from matplotlib.figure import Figure
@@ -149,9 +149,27 @@ class MainWindow(QMainWindow):
         self.threadpool = QThreadPool()
 
         self.grid_queue = Queue()
+        self.progress_queue = Queue()
         self.grid_queue_layers = Queue()
 
         self.depth_layers_grid_list = []
+
+    def create_progress_dialog(self):
+
+        self.progress_dialog = QProgressDialog(
+            "Preparing residual map",
+            None,  # No cancel button
+            0,
+            100,
+            self
+        )
+        self.progress_dialog.setWindowTitle("Gridding")
+        self.progress_dialog.setWindowModality(Qt.WindowModality.ApplicationModal)
+        self.progress_dialog.setMinimumDuration(0)
+        self.progress_dialog.setAutoClose(False)
+        self.progress_dialog.setAutoReset(False)
+        self.progress_dialog.setValue(0)
+        self.progress_dialog.show()
 
     def spawn_fft_window(self):
         WindowManager.open_or_focus_window(self,
@@ -275,15 +293,30 @@ class MainWindow(QMainWindow):
         self.threadpool.start(worker)
 
     def check_worker_result(self):
+
+        # Update progress bar
+        while not self.progress_queue.empty():
+            progress = self.progress_queue.get()
+            self.progress_dialog.setValue(progress)
+
+        # Check worker completion
         if not self.grid_queue.empty():
+
             self.timer.stop()
+
             result = self.grid_queue.get()
 
             if isinstance(result, Exception):
                 print("Worker failed:", result)
+                self.progress_dialog.close()
                 return
 
             self.grid_x, self.grid_y, self.grid_z = result
+
+            self.progress_dialog.setValue(100)
+
+            self.progress_dialog.close()
+
             self.update_plot()
 
     def draw_selection(self):
@@ -308,6 +341,8 @@ class MainWindow(QMainWindow):
         y_min = np.min(self.TreeUtil.selected_df["UTM_Northing"])
         y_max = np.max(self.TreeUtil.selected_df["UTM_Northing"])
 
+        self.create_progress_dialog()
+
         myPworker = PWorker(util.gridding.grid,
                             self.TreeUtil.selected_df["Magnetic_Field_residual"].iloc[::nth_select],
                             self.data_coordinates,
@@ -316,7 +351,11 @@ class MainWindow(QMainWindow):
                             complex(0, self.eastingsSampleRate),
                             y_max,
                             y_min,
-                            complex(0, self.northingsSampleRate), "linear", result_queue=self.grid_queue, )
+                            complex(0, self.northingsSampleRate),
+                            "linear",
+                            result_queue=self.grid_queue,
+                            progress_queue=self.progress_queue
+                            )
 
         myPworker.start()
 
@@ -365,7 +404,7 @@ class MainWindow(QMainWindow):
             layer_grid_dict = {"grid_x": layer_grid_x,
                                "grid_y": layer_grid_y,
                                "grid_z": layer_grid_z,
-                               "trackline":trackline}
+                               "trackline": trackline}
 
             self.depth_layers_grid_list.append(layer_grid_dict)
 
@@ -393,11 +432,11 @@ class MainWindow(QMainWindow):
                                                                            self.grid_z,
                                                                            self.mask_clip)
 
-                #TODO: super unhappy with that. REFACTOR!!!
+                # TODO: super unhappy with that. REFACTOR!!!
                 if (
-                    getattr(self, "masked_tracklines",
-                            None) is not None  # Tracklines can be masked if the user clips a certain area
-                    and self.ui.layerWidget.item(4).checkState() == Qt.Checked
+                        getattr(self, "masked_tracklines",
+                                None) is not None  # Tracklines can be masked if the user clips a certain area
+                        and self.ui.layerWidget.item(4).checkState() == Qt.Checked
                 ):
                     track_line_x = self.masked_tracklines[0, :]
                     track_line_y = self.masked_tracklines[1, :]
@@ -410,8 +449,8 @@ class MainWindow(QMainWindow):
             clipped_grid_x = layer["grid_x"]
             clipped_grid_y = layer["grid_y"]
             clipped_grid_z = np.ma.masked_invalid(layer["grid_z"])
-            track_line_x = layer["trackline"][0,:]
-            track_line_y = layer["trackline"][1,:]
+            track_line_x = layer["trackline"][0, :]
+            track_line_y = layer["trackline"][1, :]
 
         if clipped_grid_x is not None:
             self.plot2Dgrid(clipped_grid_x, clipped_grid_y, clipped_grid_z, track_line_x, track_line_y)
