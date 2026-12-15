@@ -131,11 +131,17 @@ class MainWindow(QMainWindow):
         self.ambient_window_length = self.ui.spinBoxSmoothingWindow.value()
         self.eastingsSampleRate = self.ui.spinBoxEastings.value()
         self.northingsSampleRate = self.ui.spinBoxNorthings.value()
+        self.tile_x = self.ui.spinBox_Tile_x.value()
+        self.tile_y = self.ui.spinBox_Tile_y.value()
+        self.tile_pad = self.ui.spinBox_Padding.value()
 
         self.ui.spinBoxAmbientWindow.valueChanged.connect(self.ambient_changed)
         self.ui.spinBoxSmoothingWindow.valueChanged.connect(self.smoothing_changed)
         self.ui.spinBoxEastings.valueChanged.connect(self.eastings_changed)
         self.ui.spinBoxNorthings.valueChanged.connect(self.northings_changed)
+        self.ui.spinBox_Tile_x.valueChanged.connect(self.tile_x_changed)
+        self.ui.spinBox_Tile_y.valueChanged.connect(self.tile_y_changed)
+        self.ui.spinBox_Padding.valueChanged.connect(self.padding_changed)
 
         self.ui.comboBox_layerSelect.currentIndexChanged.connect(self.update_plot)
 
@@ -285,6 +291,16 @@ class MainWindow(QMainWindow):
     def smoothing_changed(self):
         self.smoothing_window_length = self.ui.spinBoxSmoothingWindow.value()
 
+    def tile_x_changed(self):
+        self.tile_x =  int(self.ui.spinBox_Tile_x.value())
+
+    def tile_y_changed(self):
+        self.tile_y =  int(self.ui.spinBox_Tile_y.value())
+
+    def padding_changed(self):
+        self.tile_pad =  int(self.ui.spinBox_Padding.value())
+
+
     def update_selected_df(self, item, column):
         print("debug1", item.name, column)
         print("debug2", item.text(0), column)
@@ -353,6 +369,8 @@ class MainWindow(QMainWindow):
                             y_min,
                             complex(0, self.northingsSampleRate),
                             "linear",
+                            tile_size=(self.tile_x, self.tile_y),
+                            overlap = self.tile_pad,
                             result_queue=self.grid_queue,
                             progress_queue=self.progress_queue
                             )
@@ -691,8 +709,8 @@ class MainWindow(QMainWindow):
         def retrieve_user_input(inputs):
             try:
                 max_mag, min_mag, max_long, min_long, max_lat, min_lat = [float(i) for i in inputs[:-1]]
-                max_long = -7.0
-                min_long = -9.0
+                #max_long = -7.0
+                #min_long = -9.0
                 if inputs[-1] == "Remove entry":
                     worker = Worker(self.TreeUtil.dropna_outlier,
                                     max_mag, min_mag, max_long, min_long, max_lat, min_lat

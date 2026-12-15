@@ -199,19 +199,19 @@ class Ui_MainWindow(object):
         self.label_7 = QLabel(self.centralwidget)
         self.label_7.setObjectName(u"label_7")
 
-        self.formLayout.setWidget(7, QFormLayout.ItemRole.LabelRole, self.label_7)
+        self.formLayout.setWidget(10, QFormLayout.ItemRole.LabelRole, self.label_7)
 
         self.comboBox_Scale_type = QComboBox(self.centralwidget)
         self.comboBox_Scale_type.addItem("")
         self.comboBox_Scale_type.addItem("")
         self.comboBox_Scale_type.setObjectName(u"comboBox_Scale_type")
 
-        self.formLayout.setWidget(7, QFormLayout.ItemRole.FieldRole, self.comboBox_Scale_type)
+        self.formLayout.setWidget(10, QFormLayout.ItemRole.FieldRole, self.comboBox_Scale_type)
 
         self.label_10 = QLabel(self.centralwidget)
         self.label_10.setObjectName(u"label_10")
 
-        self.formLayout.setWidget(8, QFormLayout.ItemRole.LabelRole, self.label_10)
+        self.formLayout.setWidget(11, QFormLayout.ItemRole.LabelRole, self.label_10)
 
         self.doubleSpinBoxSobel = QDoubleSpinBox(self.centralwidget)
         self.doubleSpinBoxSobel.setObjectName(u"doubleSpinBoxSobel")
@@ -220,18 +220,54 @@ class Ui_MainWindow(object):
         self.doubleSpinBoxSobel.setSingleStep(0.000100000000000)
         self.doubleSpinBoxSobel.setValue(0.999000000000000)
 
-        self.formLayout.setWidget(8, QFormLayout.ItemRole.FieldRole, self.doubleSpinBoxSobel)
+        self.formLayout.setWidget(11, QFormLayout.ItemRole.FieldRole, self.doubleSpinBoxSobel)
 
         self.label_12 = QLabel(self.centralwidget)
         self.label_12.setObjectName(u"label_12")
 
-        self.formLayout.setWidget(9, QFormLayout.ItemRole.LabelRole, self.label_12)
+        self.formLayout.setWidget(12, QFormLayout.ItemRole.LabelRole, self.label_12)
 
         self.comboBox_layerSelect = QComboBox(self.centralwidget)
         self.comboBox_layerSelect.addItem("")
         self.comboBox_layerSelect.setObjectName(u"comboBox_layerSelect")
 
-        self.formLayout.setWidget(9, QFormLayout.ItemRole.FieldRole, self.comboBox_layerSelect)
+        self.formLayout.setWidget(12, QFormLayout.ItemRole.FieldRole, self.comboBox_layerSelect)
+
+        self.label_13 = QLabel(self.centralwidget)
+        self.label_13.setObjectName(u"label_13")
+
+        self.formLayout.setWidget(7, QFormLayout.ItemRole.LabelRole, self.label_13)
+
+        self.label_14 = QLabel(self.centralwidget)
+        self.label_14.setObjectName(u"label_14")
+
+        self.formLayout.setWidget(8, QFormLayout.ItemRole.LabelRole, self.label_14)
+
+        self.spinBox_Tile_x = QSpinBox(self.centralwidget)
+        self.spinBox_Tile_x.setObjectName(u"spinBox_Tile_x")
+        self.spinBox_Tile_x.setMaximum(100000)
+        self.spinBox_Tile_x.setValue(500)
+
+        self.formLayout.setWidget(7, QFormLayout.ItemRole.FieldRole, self.spinBox_Tile_x)
+
+        self.spinBox_Tile_y = QSpinBox(self.centralwidget)
+        self.spinBox_Tile_y.setObjectName(u"spinBox_Tile_y")
+        self.spinBox_Tile_y.setMaximum(100000)
+        self.spinBox_Tile_y.setValue(500)
+
+        self.formLayout.setWidget(8, QFormLayout.ItemRole.FieldRole, self.spinBox_Tile_y)
+
+        self.label_15 = QLabel(self.centralwidget)
+        self.label_15.setObjectName(u"label_15")
+
+        self.formLayout.setWidget(9, QFormLayout.ItemRole.LabelRole, self.label_15)
+
+        self.spinBox_Padding = QSpinBox(self.centralwidget)
+        self.spinBox_Padding.setObjectName(u"spinBox_Padding")
+        self.spinBox_Padding.setMaximum(1000)
+        self.spinBox_Padding.setValue(20)
+
+        self.formLayout.setWidget(9, QFormLayout.ItemRole.FieldRole, self.spinBox_Padding)
 
 
         self.verticalLayout.addLayout(self.formLayout)
@@ -395,6 +431,9 @@ class Ui_MainWindow(object):
 #if QT_CONFIG(tooltip)
         self.comboBox_layerSelect.setToolTip("")
 #endif // QT_CONFIG(tooltip)
+        self.label_13.setText(QCoreApplication.translate("MainWindow", u"Tile size x:", None))
+        self.label_14.setText(QCoreApplication.translate("MainWindow", u"Tile size y:", None))
+        self.label_15.setText(QCoreApplication.translate("MainWindow", u"Tile padding size:", None))
         self.label_11.setText(QCoreApplication.translate("MainWindow", u"Extracted layers:", None))
         self.menuFile.setTitle(QCoreApplication.translate("MainWindow", u"&File", None))
         self.menuOpen_Survey.setTitle(QCoreApplication.translate("MainWindow", u"Import Survey", None))
