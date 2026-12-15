@@ -36,7 +36,7 @@ Once processing is complete, the initial anomaly map should look similar to :num
 .. _fig:controlPanelMain:
 
 .. figure:: pics/control_panel_main.png
-   :width: 100%
+   :width: 50%
 
    The control panel to steer the analysis and visualisation.
 
