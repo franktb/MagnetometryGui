@@ -262,8 +262,6 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
             self.poly_selector = None
 
 
-
-        #if button == QMessageBox.Yes:
         if dlg.clickedButton() == clip_btn:
             points = np.vstack((self.parent.grid_x.ravel(), self.parent.grid_y.ravel())).T
 
@@ -278,7 +276,6 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
                 self.parent.masked_coords_anomalies = self.parent.coords_anomalies[:,masked_anomalies]
 
 
-        #if button == QMessageBox.No:
         elif dlg.clickedButton() == redo_btn:
             print("redo")
             self.activate_clip()

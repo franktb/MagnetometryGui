@@ -110,7 +110,7 @@ class MainWindow(QMainWindow):
         self.ui.layerWidget.addItem(secondlayer)
 
         thirdlayer = QListWidgetItem("Anomaly annotation")
-        thirdlayer.setCheckState(Qt.Unchecked)
+        thirdlayer.setCheckState(Qt.Checked)
         self.ui.layerWidget.addItem(thirdlayer)
 
         forthlayer = QListWidgetItem("Track Lines")
@@ -118,7 +118,7 @@ class MainWindow(QMainWindow):
         self.ui.layerWidget.addItem(forthlayer)
 
         fifthlayer = QListWidgetItem("Clip region")
-        fifthlayer.setCheckState(Qt.Unchecked)
+        fifthlayer.setCheckState(Qt.Checked)
         self.ui.layerWidget.addItem(fifthlayer)
 
         self.ui.layerWidget.itemChanged.connect(self.update_plot)
