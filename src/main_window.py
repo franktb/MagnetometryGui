@@ -201,12 +201,8 @@ class MainWindow(QMainWindow):
 
         y_indices, x_indices = np.where(mask)
 
-        #self.x_coords_anomalies = self.grid_x[y_indices, x_indices]
-        #self.y_coords_anomalies = self.grid_y[y_indices, x_indices]
-
         self.coords_anomalies = np.array((self.grid_x[y_indices, x_indices],
                                           self.grid_y[y_indices, x_indices]))
-        print("anno crods dim", self.coords_anomalies.shape)
         self.update_plot()
 
     def write_to_csv(self):

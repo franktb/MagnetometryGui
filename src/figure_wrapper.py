@@ -257,7 +257,10 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
             self.poly_selector.disconnect_events()
             self.poly_selector.set_visible(False)
             for artist in self.poly_selector.artists:
-                artist.remove()
+                try:
+                    artist.remove()
+                except:
+                    pass
             self.canvas.draw_idle()
             self.poly_selector = None
 
@@ -279,6 +282,8 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
         elif dlg.clickedButton() == redo_btn:
             print("redo")
             self.activate_clip()
+
+        self.parent.update_plot()
 
 
 

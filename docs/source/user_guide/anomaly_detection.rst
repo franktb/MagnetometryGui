@@ -6,11 +6,13 @@ Anomaly detection
 .. |search_icon| image:: ../_static/icons/search-icon.png
    :height: 1em
 
-The Search tool (|search_icon|) detects anomalies using a `Sobel filter <https://en.wikipedia.org/wiki/Sobel_operator>`_, which identifies edges by measuring changes in image intensity through gradient magnitudes.
-The resulting magnitudes are thresholded using a configurable percentile.
-Adjusting this value helps control the sensitivity of anomaly detection and reduce artifacts.
+The search tool (|search_icon|) detects anomalies using a `Sobel filter <https://en.wikipedia.org/wiki/Sobel_operator>`_, which identifies edges by detecting changes in image intensity based on gradient magnitudes."
+The resulting magnitudes are thresholded using a configurable percentile, which defaults to **0.999**.
+Adjusting this parameter allows the user to control the sensitivity reducing false positives and unwanted artifacts.
 
-Locations with magnitudes exceeding the threshold are displayed as blue dots over the anomaly grid when the corresponding layer is selected (see :numref:`fig:AnomalyDetection`).
+Grid cells with gradient magnitudes exceeding the specified threshold are classified as anomalies and highlighted as orange crosses overlaid on the residual grid.
+This can toggled by selecting or deselecting the corresponding layer (see :numref:`fig:AnomalyDetection`).
+
 
 
 .. _fig:AnomalyDetection:
@@ -18,4 +20,4 @@ Locations with magnitudes exceeding the threshold are displayed as blue dots ove
 .. figure:: pics/AnomalyDetection.png
    :width: 100%
 
-   Detected anomalies displayed as blue points ontop of the residual grid.
+   Detected anomalies highlighted as orange crosses overlaid on the residual grid.
