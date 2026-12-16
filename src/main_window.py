@@ -432,6 +432,8 @@ class MainWindow(QMainWindow):
         clipped_grid_z = None
         track_line_x = None
         track_line_y = None
+        anomalies_x = None
+        anomalies_y = None
 
         displayed_layer_index = self.ui.comboBox_layerSelect.currentIndex()
         print("displayerindex", displayed_layer_index)
@@ -442,6 +444,20 @@ class MainWindow(QMainWindow):
                 clipped_grid_z = np.ma.masked_invalid(self.grid_z)
                 track_line_x = self.data_coordinates[0, :]
                 track_line_y = self.data_coordinates[1, :]
+
+                print("BEFORE ANNO PLOT")
+                if getattr(self, "x_coords_anomalies", None) is not None:
+                    print("INSIDE ANNO PLOT")
+                    anomalies_x = self.x_coords_anomalies
+                    anomalies_y = self.y_coords_anomalies
+                    #self.anomalies = self.mapping_2D_ax.scatter(self.x_coords_anomalies, self.y_coords_anomalies, zorder=3)
+
+                    #if self.ui.layerWidget.item(2).checkState() == Qt.Checked:
+                    #    self.anomalies.set_visible(True)
+                    #else:
+                    #    self.anomalies.set_visible(False)
+
+
 
             elif hasattr(self, 'mask_clip') and self.mask_clip is not None and self.ui.layerWidget.item(
                     4).checkState() == Qt.Checked:
@@ -471,28 +487,15 @@ class MainWindow(QMainWindow):
             track_line_y = layer["trackline"][1, :]
 
         if clipped_grid_x is not None:
-            self.plot2Dgrid(clipped_grid_x, clipped_grid_y, clipped_grid_z, track_line_x, track_line_y)
+            self.plot2Dgrid(clipped_grid_x, clipped_grid_y, clipped_grid_z, track_line_x, track_line_y, anomalies_x, anomalies_y)
         else:
             QMessageBox.critical(self, "Display Error", "No data to display!", )
 
-        """
-        if getattr(self, "x_coords_anomalies", None) is not None:
-            self.anomalies = self.mapping_2D_ax.scatter(self.x_coords_anomalies, self.y_coords_anomalies)
 
-            if self.ui.layerWidget.item(2).checkState() == Qt.Checked:
-                self.anomalies.set_visible(True)
-            else:
-                self.anomalies.set_visible(False)
 
-        self.cbar = self.mapping_2D_canvas.figure.colorbar(self.contourfplot,
-                                                           ax=self.mapping_2D_ax,
-                                                           orientation="vertical")
-        self.cbar.set_label(r'Res $B_0 - \bar{B}$ [nT]')
 
-        self.mapping_2D_canvas.draw_idle()
-        """
 
-    def plot2Dgrid(self, grid_x, grid_y, grid_z, track_line_x, track_line_y):
+    def plot2Dgrid(self, grid_x, grid_y, grid_z, track_line_x, track_line_y, anomalies_x, anomalies_y):
         try:
             self.cbar.remove()
         except:
@@ -547,12 +550,25 @@ class MainWindow(QMainWindow):
             pass
 
         self.track_lines = self.mapping_2D_ax.scatter(track_line_x,
-                                                      track_line_y, color="black", s=1)
-
+                                                      track_line_y,
+                                                      color="black",
+                                                      s=1)
         if self.ui.layerWidget.item(3).checkState() == Qt.Checked:
             self.track_lines.set_visible(True)
         else:
             self.track_lines.set_visible(False)
+
+
+        self.anomalies = self.mapping_2D_ax.scatter(anomalies_x,
+                                                    anomalies_y,
+                                                    marker = "+",
+                                                    c = "darkorange",
+                                                    zorder=3)
+        if self.ui.layerWidget.item(2).checkState() == Qt.Checked:
+            self.anomalies.set_visible(True)
+        else:
+            self.anomalies.set_visible(False)
+
 
         self.mapping_2D_canvas.draw_idle()
 
