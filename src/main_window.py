@@ -201,8 +201,12 @@ class MainWindow(QMainWindow):
 
         y_indices, x_indices = np.where(mask)
 
-        self.x_coords_anomalies = self.grid_x[y_indices, x_indices]
-        self.y_coords_anomalies = self.grid_y[y_indices, x_indices]
+        #self.x_coords_anomalies = self.grid_x[y_indices, x_indices]
+        #self.y_coords_anomalies = self.grid_y[y_indices, x_indices]
+
+        self.coords_anomalies = np.array((self.grid_x[y_indices, x_indices],
+                                          self.grid_y[y_indices, x_indices]))
+        print("anno crods dim", self.coords_anomalies.shape)
         self.update_plot()
 
     def write_to_csv(self):
@@ -438,7 +442,24 @@ class MainWindow(QMainWindow):
         displayed_layer_index = self.ui.comboBox_layerSelect.currentIndex()
         print("displayerindex", displayed_layer_index)
         if displayed_layer_index == 0:  # corresponds to the default, i.e. whole grid
-            if hasattr(self, 'grid_x'):
+            #Check if clipping by the user is present. If so use the clipped area else fall back to the total grid
+            if getattr(self, "mask_clip", None) is not None and self.ui.layerWidget.item(4).checkState() == Qt.Checked:
+                clipped_grid_x, clipped_grid_y, clipped_grid_z = clip_grid(self.grid_x,
+                                                                           self.grid_y,
+                                                                           self.grid_z,
+                                                                           self.mask_clip)
+
+
+                if getattr(self, "masked_tracklines", None) is not None:  # Tracklines are masked if the user clips a certain area
+                    track_line_x = self.masked_tracklines[0, :]
+                    track_line_y = self.masked_tracklines[1, :]
+
+                if getattr(self, "masked_coords_anomalies", None) is not None:  # Anomalies might be masked if present and the user clips a certain area
+                    anomalies_x = self.masked_coords_anomalies[0, :]
+                    anomalies_y = self.masked_coords_anomalies[1, :]
+
+
+            elif hasattr(self, 'grid_x'):
                 clipped_grid_x = self.grid_x
                 clipped_grid_y = self.grid_y
                 clipped_grid_z = np.ma.masked_invalid(self.grid_z)
@@ -446,37 +467,11 @@ class MainWindow(QMainWindow):
                 track_line_y = self.data_coordinates[1, :]
 
                 print("BEFORE ANNO PLOT")
-                if getattr(self, "x_coords_anomalies", None) is not None:
+                if getattr(self, "coords_anomalies", None) is not None:
                     print("INSIDE ANNO PLOT")
-                    anomalies_x = self.x_coords_anomalies
-                    anomalies_y = self.y_coords_anomalies
-                    #self.anomalies = self.mapping_2D_ax.scatter(self.x_coords_anomalies, self.y_coords_anomalies, zorder=3)
+                    anomalies_x = self.coords_anomalies[0,:]
+                    anomalies_y = self.coords_anomalies[1,:]
 
-                    #if self.ui.layerWidget.item(2).checkState() == Qt.Checked:
-                    #    self.anomalies.set_visible(True)
-                    #else:
-                    #    self.anomalies.set_visible(False)
-
-
-
-            elif hasattr(self, 'mask_clip') and self.mask_clip is not None and self.ui.layerWidget.item(
-                    4).checkState() == Qt.Checked:
-                clipped_grid_x, clipped_grid_y, clipped_grid_z = clip_grid(self.grid_x,
-                                                                           self.grid_y,
-                                                                           self.grid_z,
-                                                                           self.mask_clip)
-
-                # TODO: super unhappy with that. REFACTOR!!!
-                if (
-                        getattr(self, "masked_tracklines",
-                                None) is not None  # Tracklines can be masked if the user clips a certain area
-                        and self.ui.layerWidget.item(4).checkState() == Qt.Checked
-                ):
-                    track_line_x = self.masked_tracklines[0, :]
-                    track_line_y = self.masked_tracklines[1, :]
-                else:
-                    track_line_x = self.data_coordinates[0, :]
-                    track_line_y = self.data_coordinates[1, :]
 
         else:
             layer = self.depth_layers_grid_list[displayed_layer_index - 1]

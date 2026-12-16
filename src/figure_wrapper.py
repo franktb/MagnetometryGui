@@ -251,6 +251,10 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
         mask_tracklines = self.path_clip.contains_points(self.parent.data_coordinates.T)
         self.parent.masked_tracklines =  self.parent.data_coordinates[:,mask_tracklines]
 
+        if getattr(self.parent, "coords_anomalies", None) is not None:
+            masked_anomalies = self.path_clip.contains_points(self.parent.coords_anomalies.T)
+            self.parent.masked_coords_anomalies = self.parent.coords_anomalies[:,masked_anomalies]
+
 
         print("DONE CLIPPING")
 
