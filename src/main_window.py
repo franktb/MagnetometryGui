@@ -466,9 +466,7 @@ class MainWindow(QMainWindow):
                 track_line_x = self.data_coordinates[0, :]
                 track_line_y = self.data_coordinates[1, :]
 
-                print("BEFORE ANNO PLOT")
                 if getattr(self, "coords_anomalies", None) is not None:
-                    print("INSIDE ANNO PLOT")
                     anomalies_x = self.coords_anomalies[0,:]
                     anomalies_y = self.coords_anomalies[1,:]
 

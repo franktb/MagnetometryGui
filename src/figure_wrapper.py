@@ -239,6 +239,7 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
 
         if self.poly_selector:
             self.poly_selector.disconnect_events()
+            self.poly_selector.set_visible(False)
             self.poly_selector = None
 
         points = np.vstack((self.parent.grid_x.ravel(), self.parent.grid_y.ravel())).T
