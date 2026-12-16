@@ -219,7 +219,7 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
         ax = self.canvas.figure.get_axes()[0]
         self.poly_selector = PolygonSelector(ax,
                                              onselect=self.on_select_clip,
-                                             draw_bounding_box=True,
+                                             draw_bounding_box=False,
                                              useblit=True)
 
 
@@ -230,6 +230,22 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
 
 
     def deactivate_clip(self):
+        dlg = QMessageBox(self, )
+        dlg.setWindowTitle("Confirm clipping region")
+        dlg.setText("Apply clipping to the selected region?")
+
+        clip_btn = dlg.addButton("Clip", QMessageBox.AcceptRole)
+        redo_btn = dlg.addButton("Redo", QMessageBox.ActionRole)
+        cancel_btn = dlg.addButton("Cancel", QMessageBox.RejectRole)
+
+        clip_btn.setIcon(QIcon.fromTheme("dialog-ok"))
+        redo_btn.setIcon(QIcon.fromTheme("edit-redo"))
+        cancel_btn.setIcon(QIcon.fromTheme("dialog-cancel"))
+
+        dlg.setIcon(QMessageBox.Question)
+        button = dlg.exec()
+
+
         self.clip_active = False
         self.clip_action.setChecked(False)
 
@@ -240,24 +256,33 @@ class SlippyMapNavigationToolbar(NavigationToolbar):
         if self.poly_selector:
             self.poly_selector.disconnect_events()
             self.poly_selector.set_visible(False)
+            for artist in self.poly_selector.artists:
+                artist.remove()
+            self.canvas.draw_idle()
             self.poly_selector = None
 
-        points = np.vstack((self.parent.grid_x.ravel(), self.parent.grid_y.ravel())).T
-
-        print("working", points.shape)
-        mask_flat = self.path_clip.contains_points(points)
-        self.parent.mask_clip = mask_flat.reshape(self.parent.grid_x.shape)
-
-        print("broken", self.parent.data_coordinates.shape)
-        mask_tracklines = self.path_clip.contains_points(self.parent.data_coordinates.T)
-        self.parent.masked_tracklines =  self.parent.data_coordinates[:,mask_tracklines]
-
-        if getattr(self.parent, "coords_anomalies", None) is not None:
-            masked_anomalies = self.path_clip.contains_points(self.parent.coords_anomalies.T)
-            self.parent.masked_coords_anomalies = self.parent.coords_anomalies[:,masked_anomalies]
 
 
-        print("DONE CLIPPING")
+        #if button == QMessageBox.Yes:
+        if dlg.clickedButton() == clip_btn:
+            points = np.vstack((self.parent.grid_x.ravel(), self.parent.grid_y.ravel())).T
+
+            mask_flat = self.path_clip.contains_points(points)
+            self.parent.mask_clip = mask_flat.reshape(self.parent.grid_x.shape)
+
+            mask_tracklines = self.path_clip.contains_points(self.parent.data_coordinates.T)
+            self.parent.masked_tracklines =  self.parent.data_coordinates[:,mask_tracklines]
+
+            if getattr(self.parent, "coords_anomalies", None) is not None:
+                masked_anomalies = self.path_clip.contains_points(self.parent.coords_anomalies.T)
+                self.parent.masked_coords_anomalies = self.parent.coords_anomalies[:,masked_anomalies]
+
+
+        #if button == QMessageBox.No:
+        elif dlg.clickedButton() == redo_btn:
+            print("redo")
+            self.activate_clip()
+
 
 
 
