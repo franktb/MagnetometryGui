@@ -16,8 +16,8 @@ Otherwise, the entire residual grid will be exported.
 
 Two export formats are currently supported:
 
-- CSV (.csv): representing the residual grid as three columnscontaining the spatial coordinates (x, y) and the corresponding grid cell value.
-- GeoTIFF (.tiff):A georeferenced raster format that can be imported into most GIS software for visualization, spatial analysis, and further processing.
+- CSV (.csv): representing the residual grid as three columns containing the spatial coordinates (x, y) and the corresponding grid cell value.
+- GeoTIFF (.tiff): A georeferenced raster format that can be imported into most GIS software for visualization, spatial analysis, and further processing.
 
 
 .. note::
