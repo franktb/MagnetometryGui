@@ -10,13 +10,13 @@ from scipy.ndimage import map_coordinates
 from worker import PWorker
 from scipy.interpolate import RegularGridInterpolator
 
+
 class WriteMag():
-    def write_to_GeoTiff(self,filename, grid_x, grid_y, grid_z):
+    def write_to_GeoTiff(self, filename, grid_x, grid_y, grid_z):
         data = np.ma.masked_invalid(grid_z).filled(np.nan).astype(np.float32)
         print(data)
-        height= grid_y.shape[0]
+        height = grid_y.shape[0]
         width = grid_x.shape[0]
-
 
         x_min = np.min(grid_x)
         x_max = np.max(grid_x)
@@ -27,21 +27,20 @@ class WriteMag():
         pixel_width = (x_max - x_min) / (grid_x.shape[0] - 1)
         pixel_height = (y_max - y_min) / (grid_y.shape[0] - 1)
 
-
         transform = from_origin(x_min, y_min, pixel_width, -pixel_height)
         with rasterio.open(
-                    fp=filename,
-                    mode="w",
-                    driver='GTiff',
-                    height=height,
-                    width=width,
-                    count=1,
-                    dtype=data.dtype,
-                    crs='+proj=latlong',
-                    #crs='EPSG:4326',  # Set to your coordinate system
-                    transform=transform,
-                    nodata=np.nan
-                    ) as dst:
+                fp=filename,
+                mode="w",
+                driver='GTiff',
+                height=height,
+                width=width,
+                count=1,
+                dtype=data.dtype,
+                crs="EPSG:32629",#'+proj=latlong',
+                # crs='EPSG:4326',  # Set to your coordinate system
+                transform=transform,
+                nodata=np.nan
+        ) as dst:
             dst.write(data.T, 1)
 
 
@@ -97,8 +96,7 @@ class Bathymetry():
 
         return interpolated
 
-
-    def merge_TiffFolder(self,filenames, grid_x, grid_y, upscale_factor=0.25):
+    def merge_TiffFolder(self, filenames, grid_x, grid_y, upscale_factor=0.25):
         merged = np.full_like(grid_x, np.nan, dtype=float)
         for fname in filenames:
             print(fname)
@@ -107,15 +105,14 @@ class Bathymetry():
 
         return merged
 
-
     def read_from_TiffFolder(self, filenames, grid_x, grid_y):
         queue = Queue()
         myPworker = PWorker(self.merge_TiffFolder,
                             result_queue=queue,
-                            filenames= filenames,
+                            filenames=filenames,
                             grid_x=grid_x,
                             grid_y=grid_y,
-        )
+                            )
         myPworker.start()
         bathymetry_map = queue.get()
         myPworker.join()

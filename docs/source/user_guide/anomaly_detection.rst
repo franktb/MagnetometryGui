@@ -11,7 +11,7 @@ The resulting magnitudes are thresholded using a configurable percentile, which 
 Adjusting this parameter allows users to control the detection sensitivity and reduce false positives, such as artifacts introduced during linear interpolation.
 
 Grid cells with gradient magnitudes exceeding the specified threshold are classified as anomalies and highlighted as orange crosses overlaid on the residual grid.
-This can toggled by selecting or deselecting the corresponding layer (see :numref:`fig:AnomalyDetection`).
+This can be toggled by selecting or deselecting the corresponding layer (see :numref:`fig:AnomalyDetection`).
 
 
 
