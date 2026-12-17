@@ -99,7 +99,8 @@ class MainWindow(QMainWindow):
         self.ui.treeWidget.setEditTriggers(QTreeWidget.DoubleClicked | QTreeWidget.SelectedClicked)
         self.ui.treeWidget.itemChanged.connect(lambda item, column: self.update_selected_df(item, column))
 
-        self.ui.actionExport_Survey.triggered.connect(self.TreeUtil.write_surveys_to_csv)
+        #TODO: FIX THIS!!!
+        #self.ui.actionExport_Survey.triggered.connect(self.TreeUtil.write_surveys_to_csv)
 
         firstlayer = QListWidgetItem("Context map")
         firstlayer.setCheckState(Qt.Checked)

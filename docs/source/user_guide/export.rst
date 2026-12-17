@@ -1,7 +1,24 @@
 Export
 ======
 
-The processed anomaly grid can be exported by selecting ``Export Grid`` from the ``File`` drop-down menu.
+To export the current residual grid, select ``Export Grid`` from the drop-down menu ``File`` (see :numref:`fig:drowdown_file_export`).
 
-Currently, two file formats are supported: a text-based CSV ``.csv`` format and a raster image format, TIFF ``.tiff``.
-The latter is exported as a GeoTIFF, which can be imported into most GIS software for visualization, spatial analysis, and further processing.
+.. _fig:drowdown_file_export:
+
+.. figure:: pics/File_import_dropdown_export_crop.png
+   :width: 100%
+
+   The ``File`` drop-down menu.
+
+The exported data depends on the state of the checkbox ``Clip region``.
+If clipping is enabled, only the most recently clipped residual grid will be exported.
+Otherwise, the entire residual grid will be exported.
+
+Two export formats are currently supported:
+- CSV (.csv): representing the residual grid as three columnscontaining the spatial coordinates (x, y) and the corresponding grid cell value.
+- GeoTIFF (.tiff):A georeferenced raster format that can be imported into most GIS software for visualization, spatial analysis, and further processing.
+
+
+.. note::
+   Regardless of the selected export format, the entire bounding box of the residual grid is always exported.
+   Grid cells without a valid value are explicitly represented by ``NaN`` (Not a Number).
