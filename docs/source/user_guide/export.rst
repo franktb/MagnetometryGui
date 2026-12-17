@@ -6,7 +6,7 @@ To export the current residual grid, select ``Export Grid`` from the drop-down m
 .. _fig:drowdown_file_export:
 
 .. figure:: pics/File_import_dropdown_export_crop.png
-   :width: 100%
+   :width: 50%
 
    The ``File`` drop-down menu.
 
@@ -15,6 +15,7 @@ If clipping is enabled, only the most recently clipped residual grid will be exp
 Otherwise, the entire residual grid will be exported.
 
 Two export formats are currently supported:
+
 - CSV (.csv): representing the residual grid as three columnscontaining the spatial coordinates (x, y) and the corresponding grid cell value.
 - GeoTIFF (.tiff):A georeferenced raster format that can be imported into most GIS software for visualization, spatial analysis, and further processing.
 
