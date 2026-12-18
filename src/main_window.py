@@ -609,13 +609,13 @@ class MainWindow(QMainWindow):
             self.threadpool.start(worker)
 
     def select_BOB_CSV(self):
-        # if self.project != None:
         selected_survey = QFileDialog.getOpenFileName(filter="All Files(*);;Text files(*.csv *.txt)")
         if selected_survey[0].endswith((".txt", ".csv")):
+            header_length = self.readCSV.get_BOB_header_length(selected_survey[0])
             worker = Worker(self.readCSV.read_from_BOBCSV,
                             selected_survey[0],
                             delimiter=",",
-                            skiprows=5,
+                            skiprows=header_length,
                             project=self.TreeUtil
                             )
 

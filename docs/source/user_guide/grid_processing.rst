@@ -71,6 +71,11 @@ This process is illustrated in :numref:`fig:lassoSelectAnomaly`.
 
    Free-hand curves (red dashed line) allows selecting undesired data points to be removed.
 
+
+Clipping of a region
+--------------------
+
+
 For a more fine selection, a polynomial select tool |select-icon| is provided.
 
 .. _fig:polySelect:

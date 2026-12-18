@@ -348,6 +348,28 @@ class ReadMagCSV():
         new_survey.addChild(new_survey_frame)
         project.checked_items()
 
+    def get_BOB_header_length(self,
+                              filepath: str) -> int:
+        """
+        Determines the header length by counting the number of lines starting with '/' until a different starting character is found.
+
+        Args:
+            filepath: filepath to the BOB csv file
+
+        Returns: returns the length of the header
+
+        """
+        count = 0
+
+        with open(filepath, 'rb') as f:
+            while True:
+                line = f.readline()
+                if not line or not line.startswith(b'/'):
+                    break
+                count += 1
+
+        return count
+
 
 class WriteMagCSV():
     def write_to_CSV(self, filename, data_frame, columns, sep=","):

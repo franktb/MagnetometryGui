@@ -3,14 +3,16 @@
 Marine Magnetics BOB
 ====================
 
-Surveys acquired using the Bob acquisition software will be present as a single file named ``CV_YY_NN_*.txt``, where YY denotes the year of the survey and NN the number of the survey and ``*`` denotes an arbitrary number unique for the survey.
+Surveys acquired using the BOB acquisition software are stored in a single text file.
 
-Currently, the software has two assumptions on the ``CV_YY_NN_*.txt`` files.
-First, a homogeneous number of columns within each file is expected since at the moment the software is not able to process files whose number of columns changes mid-file.
+The BOB-importer currently relies on three assumptions regarding the structure of these files:
 
-Second, the software assume the existence of the following columns names:
-``Reading_Date,Reading_Time,Magnetic_Field,Longitude,Latitude,UTM_Easting,UTM_Northing``.
-An example of the required format for a ``*.txt`` file to be successfully imported by the BOB-importer is provided in :numref:`lst:BobSnippet`.
+-A consistent number of columns: Each file must contain the same number of columns throughout. Files whose number of columns changes mid-file cannot currently be processed.
+-Header: Every line of the header must start with ``/``, which allows the software to automatically determine its length.
+-Required column names: Immediately following the header, the file must contain the following column names (order does not matter): ``Reading_Date,Reading_Time,Magnetic_Field,Longitude,Latitude,UTM_Easting,UTM_Northing.``
+
+An example of a text file that satisfying all requirements is provided in :numref:lst:BobSnippet.
+
 
 .. _lst:BobSnippet:
 
